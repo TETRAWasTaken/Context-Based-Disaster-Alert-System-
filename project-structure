@@ -1,0 +1,58 @@
+context aware disaster alert system/
+ │
+ ├── data/                     # Stores raw, intermediate, and final data
+ │   ├── raw/                  # Original downloaded files (shapefiles, DEMs)
+ │   │   ├── boundaries/       # chamoli_boundary.shp
+ │   │   ├── dem/              # dem_alos_palsar.tif
+ │   │   ├── geology/          # geology_map.shp
+ │   │   ├── lulc/             # lulc_map.tif
+ │   │   ├── infrastructure/   # roads.shp, rivers.shp
+ │   │   └── inventory/        # landslides.shp
+ │   ├── interim/              # Temporary files during processing (clipped, resampled)
+ │   │   ├── dem_clipped.tif
+ │   │   └── roads_rasterized.tif
+ │   └── processed/            # Final, analysis-ready data
+ │       ├── factors/          # Aligned raster factor layers (slope.tif, aspect.tif...)
+ │       ├── training_data.csv # Data table for AI model
+ │       └── susceptibility_map.tif # Output LSI map
+ │
+ ├── notebooks/                # Jupyter notebooks for exploration, analysis, and visualization
+ │   ├── 01_Data_Acquisition_Exploration.ipynb
+ │   ├── 02_Preprocessing_Feature_Engineering.ipynb
+ │   ├── 03_Model_Training_Evaluation.ipynb
+ │   └── 04_Simulation_Scenario_Generation.ipynb
+ │
+ ├── src/                      # Source code modules (reusable Python scripts)
+ │   ├── __init__.py
+ │   ├── config.py             # Central configuration (database URLs, API keys, file paths)
+ │   ├── data_processing/      # Scripts for downloading and preparing data
+ │   │   ├── __init__.py
+ │   │   ├── downloaders.py    # Functions to fetch data from sources (USGS, Bhuvan)
+ │   │   ├── preprocessing.py  # Functions for clip, resample, rasterize, derive factors
+ │   │   └── feature_engineering.py # Script to create training_data.csv
+ │   ├── modeling/             # Scripts related to the AI model
+ │   │   ├── __init__.py
+ │   │   └── train_predict.py  # Function to train Random Forest and generate LSI map
+ │   ├── simulation/           # Scripts for running debris flow simulations
+ │   │   ├── __init__.py
+ │   │   └── generate_scenarios.py # Script to run simulations for hotspots and store results
+ │   ├── watchtower/           # Real-time trigger monitoring service
+ │   │   ├── __init__.py
+ │   │   └── monitor_triggers.py # Script to poll rainfall/seismic data and check thresholds
+ │   ├── alert_system/         # Backend API for generating alerts (e.g., FastAPI/Flask)
+ │   │   ├── __init__.py
+ │   │   ├── main.py           # The main API application file
+ │   │   ├── schemas.py        # Pydantic models for API requests/responses
+ │   │   └── crud.py           # Functions to interact with the database (query scenarios, users)
+ │   └── utils/                # Common utility functions
+ │       ├── __init__.py
+ │       ├── geospatial.py     # Helper functions for raster/vector operations
+ │       └── database.py       # Functions to connect to Azure PostgreSQL/Blob
+ │
+ ├── tests/                    # Automated tests for your code (good practice!)
+ │   ├── test_data_processing.py
+ │   └── test_modeling.py
+ │
+ ├── .env                      # **DO NOT COMMIT TO GIT** Store sensitive credentials here
+ ├── requirements.txt          # List of Python packages needed (pip freeze > requirements.txt)
+ └── README.md                 # Project overview, setup instructions, how to run
