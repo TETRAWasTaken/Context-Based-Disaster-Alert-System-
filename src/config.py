@@ -17,6 +17,7 @@ FACTORS_DIR = PROCESSED_DATA_DIR / "factors"
 INVENTORY_DIR = RAW_DATA_DIR / "inventory"
 BOUNDARIES_DIR = RAW_DATA_DIR / "boundaries"
 DEM_DIR = RAW_DATA_DIR / "dem"
+GEOLOGY_DIR = RAW_DATA_DIR / "geology"
 
 # --- Azure Credentials (Loaded from .env) ---
 AZURE_DB_URL = os.getenv("AZURE_POSTGRESQL_URL")
